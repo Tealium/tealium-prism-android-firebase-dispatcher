@@ -15,8 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `setuserproperty` reads the entries of the `property_name` and `property_value` arrays like single values, so numbers and booleans are converted to strings. They used to be skipped (names) or to clear the property (values).
 - `setuserproperty` reports a `property_name` that is an object as `TypeMismatch` instead of `Empty`, and checks that the name and value arrays have the same length before checking that a name is usable.
 - The release AAR is now minified and obfuscated with R8. The public API is unchanged and the `com.tealium.prism.firebase.internal` package is no longer readable in the published artifact.
-- **Breaking:** minSdk raised to 24, as required by Firebase BoM 35 (Firebase Analytics 24.0.0).
-- Updated Firebase BoM to 35.2.0 and Kotlin to 2.3.0. Consuming apps need Kotlin 2.2 or later.
+- **Breaking:** minSdk raised to 24, as required by Firebase Analytics 24.0.0.
+- Updated Firebase Analytics to 24.0.0 and Kotlin to 2.3.0. Consuming apps need Kotlin 2.2 or later.
+- The Firebase BoM is no longer a dependency, so it no longer changes the versions of the app's other Firebase libraries.
 
 ## [0.2.0]
 

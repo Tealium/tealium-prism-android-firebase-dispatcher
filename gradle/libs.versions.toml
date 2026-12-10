@@ -23,7 +23,7 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
-firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics", version = "24.0.0" }
 prism-bom = { group = "com.tealium.prism", name = "prism-bom", version.ref = "prism-bom" }
 prism-core = { group = "com.tealium.prism", name = "prism-core" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

@@ -11,7 +11,7 @@ Command Dispatcher that routes Tealium Prism tracking events to the Firebase Ana
 | Android API              | 24+      |
 | Kotlin                   | 2.2+     |
 | Tealium Prism Core       | 0.8.0+   |
-| Firebase Analytics (BoM) | 35.2.0+  |
+| Firebase Analytics       | 24.0.0+  |
 
 ## Installation
 
@@ -48,8 +48,12 @@ plugins {
 dependencies {
     implementation("com.tealium.prism:firebase:0.3.0")
 
+    // Through the Firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
+
+    // Or with an explicit version, 24.0.0 or later
+    // implementation("com.google.firebase:firebase-analytics:24.0.0")
 }
 ```
 
@@ -57,7 +61,9 @@ dependencies {
 explicitly, as shown above: the dispatcher pulls it in at runtime but not onto your compile classpath,
 and the mapping API references Firebase SDK types directly — `FirebaseDestination.ConsentSetting`
 takes a `FirebaseAnalytics.ConsentType`, and the examples below use `FirebaseAnalytics.Param`
-constants. Declaring the BoM yourself also keeps the Firebase SDK version under your control.
+constants.
+
+The dispatcher depends on `firebase-analytics` 24.0.0 or later and on no other Firebase library.
 
 ### Firebase Setup
 
