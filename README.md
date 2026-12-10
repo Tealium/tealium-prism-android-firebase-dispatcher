@@ -659,7 +659,7 @@ builder.setMappings {
 Enables or disables Firebase Analytics data collection at runtime. When disabled, collection stops but
 previously collected data is retained. Firebase keeps the value across app launches.
 
-> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent).
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](#data-collection-and-consent).
 
 **command_name:** `setanalyticscollectionenabled`
 
@@ -697,7 +697,7 @@ builder.setMappings {
 Configures end-user consent state for device identifiers. Should be applied before logging any events.
 Firebase keeps the values across app launches.
 
-> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent).
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](#data-collection-and-consent).
 
 **command_name:** `setconsent`
 
