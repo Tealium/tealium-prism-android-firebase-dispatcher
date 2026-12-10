@@ -9,6 +9,13 @@ the `firebase-analytics` content provider; if another Firebase product needs a s
 order, call `FirebaseApp.initializeApp(context)` in `Application.onCreate()` before `Tealium.create(...)`.
 The dispatcher obtains its instance through `FirebaseAnalytics.getInstance(context)`.
 
+Firebase Analytics starts collecting automatic events at app launch, whether or not the Firebase
+dispatcher is enabled, and Tealium consent doesn't stop that collection. To wait for user consent, disable
+collection by default in `AndroidManifest.xml` and enable it with `setanalyticscollectionenabled`, or use
+Google consent mode with `setconsent`. See
+[Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent)
+in the README.
+
 ## Installation/Configuration
 
 The Firebase module can be configured using three different approaches.
