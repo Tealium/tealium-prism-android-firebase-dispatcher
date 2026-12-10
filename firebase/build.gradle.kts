@@ -25,7 +25,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 23
         buildConfigField("String", "VERSION", "\"$resolvedVersion\"")
 
         // ComponentDiscoveryService resolves FirebaseKt.DEFAULT_FACTORY by reflection, so R8 must
@@ -118,7 +118,6 @@ dependencies {
     api(platform(libs.prism.bom))
     api(libs.prism.core)
 
-    implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
 
     testImplementation(libs.junit)

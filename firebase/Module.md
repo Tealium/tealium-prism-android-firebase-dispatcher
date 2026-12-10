@@ -5,9 +5,14 @@ Analytics Android SDK — events, user properties, consent settings, and more. F
 supports a single shared instance, so only one Firebase dispatcher can be active at a time in your app.
 
 Firebase must be initialized before the first command executes. This normally happens automatically via
-the `firebase-analytics` content provider; if another Firebase product needs a specific initialization
+Firebase's `FirebaseInitProvider` content provider; if another Firebase product needs a specific initialization
 order, call `FirebaseApp.initializeApp(context)` in `Application.onCreate()` before `Tealium.create(...)`.
 The dispatcher obtains its instance through `FirebaseAnalytics.getInstance(context)`.
+
+Firebase Analytics collects some events automatically, independently of the dispatcher, and Tealium consent
+doesn't stop that collection. See
+[Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent)
+in the README.
 
 ## Installation/Configuration
 

@@ -8,10 +8,10 @@ Command Dispatcher that routes Tealium Prism tracking events to the Firebase Ana
 
 | Dependency               | Version  |
 |--------------------------|----------|
-| Android API              | 24+      |
+| Android API              | 23+      |
 | Kotlin                   | 2.2+     |
 | Tealium Prism Core       | 0.8.0+   |
-| Firebase Analytics (BoM) | 35.2.0+  |
+| Firebase Analytics       | 21.4.0+  |
 
 ## Installation
 
@@ -48,8 +48,12 @@ plugins {
 dependencies {
     implementation("com.tealium.prism:firebase:0.3.0")
 
+    // Through the Firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
+
+    // Or with an explicit version, 21.4.0 or later
+    // implementation("com.google.firebase:firebase-analytics:24.0.0")
 }
 ```
 
@@ -57,16 +61,29 @@ dependencies {
 explicitly, as shown above: the dispatcher pulls it in at runtime but not onto your compile classpath,
 and the mapping API references Firebase SDK types directly — `FirebaseDestination.ConsentSetting`
 takes a `FirebaseAnalytics.ConsentType`, and the examples below use `FirebaseAnalytics.Param`
-constants. Declaring the BoM yourself also keeps the Firebase SDK version under your control.
+constants.
+
+The dispatcher depends on `firebase-analytics` 21.4.0 or later and on no other Firebase library. An app that
+sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23.
 
 ### Firebase Setup
 
-Place `google-services.json` in the app module root. Firebase is initialized automatically by the
-`firebase-analytics` content provider, so no explicit call is required. If another Firebase product
+Place `google-services.json` in the app module root. Firebase is initialized automatically by
+Firebase's `FirebaseInitProvider` content provider, so no explicit call is required. If another Firebase product
 needs a specific initialization order, call `FirebaseApp.initializeApp(context)` in
 `Application.onCreate()` before `Tealium.create(...)`. The dispatcher obtains its instance through
 `FirebaseAnalytics.getInstance(context)` and requires Firebase to be initialized before the first
 command executes.
+
+### Data Collection and Consent
+
+Firebase Analytics collects some events automatically (such as `first_open` and `session_start`),
+independently of Tealium Prism: Tealium consent and load rules only decide which events the dispatcher
+forwards. To control Firebase's own collection, see Firebase's
+[Configure Analytics data collection](https://firebase.google.com/docs/analytics/configure-data-collection?platform=android)
+and [consent mode for apps](https://developers.google.com/tag-platform/security/guides/app-consent?platform=android)
+guides. Don't use the `analytics_collection_enabled` setting for consent: the dispatcher applies it every
+time the module starts or its settings change, regardless of the user's choice.
 
 ## Example App
 
@@ -640,7 +657,9 @@ builder.setMappings {
 ### Set Analytics Collection Enabled
 
 Enables or disables Firebase Analytics data collection at runtime. When disabled, collection stops but
-previously collected data is retained.
+previously collected data is retained. Firebase keeps the value across app launches.
+
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](#data-collection-and-consent).
 
 **command_name:** `setanalyticscollectionenabled`
 
@@ -676,6 +695,9 @@ builder.setMappings {
 ### Set Consent
 
 Configures end-user consent state for device identifiers. Should be applied before logging any events.
+Firebase keeps the values across app launches.
+
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](#data-collection-and-consent).
 
 **command_name:** `setconsent`
 

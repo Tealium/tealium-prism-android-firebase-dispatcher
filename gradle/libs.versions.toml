@@ -7,6 +7,7 @@ lifecycleRuntimeKtx = "2.6.1"
 activityCompose = "1.8.0"
 composeBom = "2024.09.00"
 firebase-bom = "35.2.0"
+firebase-analytics = { require = "[21.4.0,)", prefer = "23.2.0" }
 prism-bom = "0.8.0"
 mockk = "1.13.13"
 robolectric = "4.16.1"
@@ -23,7 +24,7 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
-firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics", version.ref = "firebase-analytics" }
 prism-bom = { group = "com.tealium.prism", name = "prism-bom", version.ref = "prism-bom" }
 prism-core = { group = "com.tealium.prism", name = "prism-core" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
