@@ -9,12 +9,8 @@ Firebase's `FirebaseInitProvider` content provider; if another Firebase product 
 order, call `FirebaseApp.initializeApp(context)` in `Application.onCreate()` before `Tealium.create(...)`.
 The dispatcher obtains its instance through `FirebaseAnalytics.getInstance(context)`.
 
-Firebase Analytics starts collecting automatic events at app launch, whether or not the Firebase
-dispatcher is enabled, and Tealium consent doesn't stop that collection. To collect nothing until the user
-consents, disable collection by default in `AndroidManifest.xml`, enable it with
-`setanalyticscollectionenabled`, and call `setAnalyticsCollectionEnabled(false)` on Firebase directly when
-consent is withdrawn. Google consent mode (manifest defaults plus `setconsent`) limits what Firebase stores
-and sends, but events are still sent while consent is denied. See
+Firebase Analytics collects some events automatically, independently of the dispatcher, and Tealium consent
+doesn't stop that collection. See
 [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent)
 in the README.
 

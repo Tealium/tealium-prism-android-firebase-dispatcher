@@ -63,7 +63,8 @@ and the mapping API references Firebase SDK types directly — `FirebaseDestinat
 takes a `FirebaseAnalytics.ConsentType`, and the examples below use `FirebaseAnalytics.Param`
 constants.
 
-The dispatcher depends on `firebase-analytics` 21.4.0 or later and on no other Firebase library.
+The dispatcher depends on `firebase-analytics` 21.4.0 or later and on no other Firebase library. An app that
+sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23.
 
 ### Firebase Setup
 
@@ -76,43 +77,13 @@ command executes.
 
 ### Data Collection and Consent
 
-Firebase Analytics collects some events automatically (such as `first_open`, `session_start` and
-`screen_view`), independently of Tealium Prism. On Android it starts at app launch, when
-Firebase's `FirebaseInitProvider` content provider initializes Firebase: before `Tealium.create(...)` runs, and whether
-or not the Firebase dispatcher is enabled. Tealium consent and load rules decide which events the
-dispatcher forwards, but they don't stop this automatic collection.
-
-If Firebase must not collect anything before the user consents:
-
-1. Disable collection by default in the app's `AndroidManifest.xml`, inside `<application>`:
-
-   ```xml
-   <meta-data
-       android:name="firebase_analytics_collection_enabled"
-       android:value="false" />
-   ```
-2. When the user grants consent, track an event mapped to
-   [`setanalyticscollectionenabled`](#set-analytics-collection-enabled).
-3. When the user withdraws consent, call
-   `FirebaseAnalytics.getInstance(context).setAnalyticsCollectionEnabled(false)` from the app's consent
-   handler. Don't rely on an event: Tealium consent or load rules can block it, and Firebase keeps
-   collecting with the last value it received.
-
-To use Google consent mode instead, set its defaults in the manifest (`google_analytics_default_allow_analytics_storage`,
-`google_analytics_default_allow_ad_storage`, `google_analytics_default_allow_ad_user_data`,
-`google_analytics_default_allow_ad_personalization_signals`) and update them with [`setconsent`](#set-consent).
-While `analytics_storage` is denied, Firebase still sends events, but without device or user identifiers.
-When the user withdraws consent, call `FirebaseAnalytics.getInstance(context).setConsent(...)` with
-`ConsentStatus.DENIED` directly, for the same reason.
-
-Firebase keeps the values set by these commands across app launches, and they override the manifest
-defaults. Don't use the `analytics_collection_enabled` setting for consent: the dispatcher applies it every
-time the module starts or the SDK settings change, regardless of the user's choice.
-
-See Firebase's
+Firebase Analytics collects some events automatically (such as `first_open` and `session_start`),
+independently of Tealium Prism: Tealium consent and load rules only decide which events the dispatcher
+forwards. To control Firebase's own collection, see Firebase's
 [Configure Analytics data collection](https://firebase.google.com/docs/analytics/configure-data-collection?platform=android)
 and [consent mode for apps](https://developers.google.com/tag-platform/security/guides/app-consent?platform=android)
-guides.
+guides. Don't use the `analytics_collection_enabled` setting for consent: the dispatcher applies it every
+time the module starts or its settings change, regardless of the user's choice.
 
 ## Example App
 
@@ -688,9 +659,7 @@ builder.setMappings {
 Enables or disables Firebase Analytics data collection at runtime. When disabled, collection stops but
 previously collected data is retained. Firebase keeps the value across app launches.
 
-> To keep Firebase from collecting before the user consents, also disable collection by default in the
-> manifest and use this command once consent is given. See
-> [Data Collection and Consent](#data-collection-and-consent).
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent).
 
 **command_name:** `setanalyticscollectionenabled`
 
@@ -728,8 +697,7 @@ builder.setMappings {
 Configures end-user consent state for device identifiers. Should be applied before logging any events.
 Firebase keeps the values across app launches.
 
-> Firebase collects some events automatically before the first `setconsent`. To cover them, set the
-> consent mode defaults in the manifest. See [Data Collection and Consent](#data-collection-and-consent).
+> Tealium consent doesn't stop Firebase's automatic collection. See [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent).
 
 **command_name:** `setconsent`
 
