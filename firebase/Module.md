@@ -5,14 +5,16 @@ Analytics Android SDK — events, user properties, consent settings, and more. F
 supports a single shared instance, so only one Firebase dispatcher can be active at a time in your app.
 
 Firebase must be initialized before the first command executes. This normally happens automatically via
-the `firebase-analytics` content provider; if another Firebase product needs a specific initialization
+Firebase's `FirebaseInitProvider` content provider; if another Firebase product needs a specific initialization
 order, call `FirebaseApp.initializeApp(context)` in `Application.onCreate()` before `Tealium.create(...)`.
 The dispatcher obtains its instance through `FirebaseAnalytics.getInstance(context)`.
 
 Firebase Analytics starts collecting automatic events at app launch, whether or not the Firebase
-dispatcher is enabled, and Tealium consent doesn't stop that collection. To wait for user consent, disable
-collection by default in `AndroidManifest.xml` and enable it with `setanalyticscollectionenabled`, or use
-Google consent mode with `setconsent`. See
+dispatcher is enabled, and Tealium consent doesn't stop that collection. To collect nothing until the user
+consents, disable collection by default in `AndroidManifest.xml`, enable it with
+`setanalyticscollectionenabled`, and call `setAnalyticsCollectionEnabled(false)` on Firebase directly when
+consent is withdrawn. Google consent mode (manifest defaults plus `setconsent`) limits what Firebase stores
+and sends, but events are still sent while consent is denied. See
 [Data Collection and Consent](https://github.com/Tealium/tealium-prism-android-firebase-dispatcher#data-collection-and-consent)
 in the README.
 

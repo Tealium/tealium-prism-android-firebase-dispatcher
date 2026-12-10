@@ -8,10 +8,10 @@ Command Dispatcher that routes Tealium Prism tracking events to the Firebase Ana
 
 | Dependency               | Version  |
 |--------------------------|----------|
-| Android API              | 24+      |
+| Android API              | 23+      |
 | Kotlin                   | 2.2+     |
 | Tealium Prism Core       | 0.8.0+   |
-| Firebase Analytics       | 24.0.0+  |
+| Firebase Analytics       | 21.4.0+  |
 
 ## Installation
 
@@ -52,7 +52,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
 
-    // Or with an explicit version, 24.0.0 or later
+    // Or with an explicit version, 21.4.0 or later
     // implementation("com.google.firebase:firebase-analytics:24.0.0")
 }
 ```
@@ -63,12 +63,12 @@ and the mapping API references Firebase SDK types directly — `FirebaseDestinat
 takes a `FirebaseAnalytics.ConsentType`, and the examples below use `FirebaseAnalytics.Param`
 constants.
 
-The dispatcher depends on `firebase-analytics` 24.0.0 or later and on no other Firebase library.
+The dispatcher depends on `firebase-analytics` 21.4.0 or later and on no other Firebase library.
 
 ### Firebase Setup
 
-Place `google-services.json` in the app module root. Firebase is initialized automatically by the
-`firebase-analytics` content provider, so no explicit call is required. If another Firebase product
+Place `google-services.json` in the app module root. Firebase is initialized automatically by
+Firebase's `FirebaseInitProvider` content provider, so no explicit call is required. If another Firebase product
 needs a specific initialization order, call `FirebaseApp.initializeApp(context)` in
 `Application.onCreate()` before `Tealium.create(...)`. The dispatcher obtains its instance through
 `FirebaseAnalytics.getInstance(context)` and requires Firebase to be initialized before the first
@@ -77,8 +77,8 @@ command executes.
 ### Data Collection and Consent
 
 Firebase Analytics collects some events automatically (such as `first_open`, `session_start` and
-`screen_view`), independently of Tealium Prism. On Android it starts at app launch, when the
-`firebase-analytics` content provider initializes Firebase: before `Tealium.create(...)` runs, and whether
+`screen_view`), independently of Tealium Prism. On Android it starts at app launch, when
+Firebase's `FirebaseInitProvider` content provider initializes Firebase: before `Tealium.create(...)` runs, and whether
 or not the Firebase dispatcher is enabled. Tealium consent and load rules decide which events the
 dispatcher forwards, but they don't stop this automatic collection.
 
@@ -91,13 +91,19 @@ If Firebase must not collect anything before the user consents:
        android:name="firebase_analytics_collection_enabled"
        android:value="false" />
    ```
-2. When the user grants or withdraws consent, track an event mapped to
+2. When the user grants consent, track an event mapped to
    [`setanalyticscollectionenabled`](#set-analytics-collection-enabled).
+3. When the user withdraws consent, call
+   `FirebaseAnalytics.getInstance(context).setAnalyticsCollectionEnabled(false)` from the app's consent
+   handler. Don't rely on an event: Tealium consent or load rules can block it, and Firebase keeps
+   collecting with the last value it received.
 
 To use Google consent mode instead, set its defaults in the manifest (`google_analytics_default_allow_analytics_storage`,
 `google_analytics_default_allow_ad_storage`, `google_analytics_default_allow_ad_user_data`,
 `google_analytics_default_allow_ad_personalization_signals`) and update them with [`setconsent`](#set-consent).
-While consent is denied, Firebase still sends events, but without device or user identifiers.
+While `analytics_storage` is denied, Firebase still sends events, but without device or user identifiers.
+When the user withdraws consent, call `FirebaseAnalytics.getInstance(context).setConsent(...)` with
+`ConsentStatus.DENIED` directly, for the same reason.
 
 Firebase keeps the values set by these commands across app launches, and they override the manifest
 defaults. Don't use the `analytics_collection_enabled` setting for consent: the dispatcher applies it every
