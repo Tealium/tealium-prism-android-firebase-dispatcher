@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `setuserproperty` reports a `property_name` that is an object as `TypeMismatch` instead of `Empty`, and checks that the name and value arrays have the same length before checking that a name is usable.
 - The release AAR is now minified and obfuscated with R8. The public API is unchanged and the `com.tealium.prism.firebase.internal` package is no longer readable in the published artifact.
 - Updated Kotlin to 2.3.0. Consuming apps need Kotlin 2.2 or later.
-- The dispatcher depends on `firebase-analytics` 21.4.0 or later instead of the Firebase BoM, so the app's own Firebase versions win. An app that sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23.
+- The dispatcher depends on `firebase-analytics` 21.4.0 to 24.x instead of the Firebase BoM, so the app's own Firebase versions win. An app that sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23. Version 25.0.0 or later fails the build.
 
 ## [0.2.0]
 

@@ -6,12 +6,12 @@ Command Dispatcher that routes Tealium Prism tracking events to the Firebase Ana
 
 ## Requirements
 
-| Dependency               | Version  |
-|--------------------------|----------|
-| Android API              | 23+      |
-| Kotlin                   | 2.2+     |
-| Tealium Prism Core       | 0.8.0+   |
-| Firebase Analytics       | 21.4.0+  |
+| Dependency               | Version        |
+|--------------------------|----------------|
+| Android API              | 23+            |
+| Kotlin                   | 2.2+           |
+| Tealium Prism Core       | 0.8.0+         |
+| Firebase Analytics       | 21.4.0 to 24.x |
 
 ## Installation
 
@@ -52,7 +52,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
 
-    // Or with an explicit version, 21.4.0 or later
+    // Or with an explicit version, 21.4.0 to 24.x
     // implementation("com.google.firebase:firebase-analytics:24.0.0")
 }
 ```
@@ -63,8 +63,9 @@ and the mapping API references Firebase SDK types directly — `FirebaseDestinat
 takes a `FirebaseAnalytics.ConsentType`, and the examples below use `FirebaseAnalytics.Param`
 constants.
 
-The dispatcher depends on `firebase-analytics` 21.4.0 or later and on no other Firebase library. An app that
-sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23.
+The dispatcher depends on `firebase-analytics` 21.4.0 to 24.x and on no other Firebase library. An app that
+sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23. Version 25.0.0
+or later, set directly or through the Firebase BoM, fails the build until a dispatcher release supports it.
 
 ### Firebase Setup
 
