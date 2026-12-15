@@ -48,12 +48,8 @@ plugins {
 dependencies {
     implementation("com.tealium.prism:firebase:0.3.0")
 
-    // Through the Firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
-
-    // Or with an explicit version, 21.4.0 to 24.x
-    // implementation("com.google.firebase:firebase-analytics:24.0.0")
 }
 ```
 
