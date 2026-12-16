@@ -5,15 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0]
 
 ### Added
 - `Modules.firebaseDispatcher { }`, matching the module id and the iOS `Modules.firebaseDispatcher(forcingSettings:)`.
-
-### Deprecated
-- `Modules.firebase { }` is deprecated in favour of `Modules.firebaseDispatcher { }`. It keeps working and has an IDE quick fix (`ReplaceWith`). Java callers using `Firebase.configure(…)` are unaffected.
-
-## [0.3.0]
 
 ### Changed
 - **Breaking:** requires Tealium Prism Core 0.8.0+.
@@ -25,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The release AAR is now minified and obfuscated with R8. The public API is unchanged and the `com.tealium.prism.firebase.internal` package is no longer readable in the published artifact.
 - Updated Kotlin to 2.3.0. Consuming apps need Kotlin 2.2 or later.
 - The dispatcher depends on `firebase-analytics` 21.4.0 to 24.x instead of the Firebase BoM, so the app's own Firebase versions win. An app that sets no version, or one below 21.4.0, gets 23.2.0, the newest version that supports minSdk 23. Version 25.0.0 or later fails the build.
+
+### Deprecated
+- `Modules.firebase { }` is deprecated in favour of `Modules.firebaseDispatcher { }`. It keeps working and has an IDE quick fix (`ReplaceWith`). Java callers using `Firebase.configure(…)` are unaffected.
 
 ## [0.2.0]
 
