@@ -108,7 +108,7 @@ import com.tealium.prism.core.api.data.DataObject
 import com.tealium.prism.core.api.misc.TimeFrameUtils.minutes
 import com.tealium.prism.firebase.FirebaseCommand
 import com.tealium.prism.firebase.FirebaseDestination
-import com.tealium.prism.firebase.firebase
+import com.tealium.prism.firebase.firebaseDispatcher
 
 class ExampleApplication : Application() {
     override fun onCreate() {
@@ -125,7 +125,7 @@ class ExampleApplication : Application() {
         Tealium.create(config)
     }
 
-    private fun firebaseModule() = Modules.firebase { builder ->
+    private fun firebaseModule() = Modules.firebaseDispatcher { builder ->
         builder
             .setSessionTimeout(30.minutes)
             .setAnalyticsEnabled(true)
@@ -139,7 +139,7 @@ class ExampleApplication : Application() {
 }
 ```
 
-The same setup in Java. `Modules.firebase { … }` is a Kotlin extension function, so Java goes through
+The same setup in Java. `Modules.firebaseDispatcher { … }` is a Kotlin extension function, so Java goes through
 `Firebase.configure(…)` instead:
 
 ```java
@@ -232,7 +232,7 @@ deduplication then keeps only one of them, without a warning.
 Use `FirebaseSettingsBuilder` to enforce settings that cannot be overridden remotely:
 
 ```kotlin
-Modules.firebase { builder ->
+Modules.firebaseDispatcher { builder ->
     builder
         .setSessionTimeout(30.minutes)
         .setAnalyticsEnabled(true)
@@ -243,8 +243,8 @@ Modules.firebase { builder ->
 > precedence. Only use them for values that must never be changed remotely.
 >
 > The Firebase dispatcher auto-registers as a default module at app startup, so calling
-> `Modules.firebase { }` above is optional and only needed to force settings from code. Passing
-> `null` instead of a lambda (`Modules.firebase(null)`) is no longer necessary either — the module
+> `Modules.firebaseDispatcher { }` above is optional and only needed to force settings from code. Passing
+> `null` instead of a lambda (`Modules.firebaseDispatcher(null)`) is no longer necessary either — the module
 > is enabled from settings alone whenever they contain:
 > ```json
 > "modules": { "FirebaseDispatcher": { "module_type": "FirebaseDispatcher", "enabled": true } }

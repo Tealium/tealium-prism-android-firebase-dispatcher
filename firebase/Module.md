@@ -37,8 +37,8 @@ val config = TealiumConfig.Builder(
 ```
 
 The Firebase dispatcher auto-registers as a default module at app startup, so
-`modules = listOf(Modules.firebase(null))` is not needed — the settings entry below is enough to
-enable the module on its own. `Modules.firebase { }` remains the way to force settings from code
+`modules = listOf(Modules.firebaseDispatcher(null))` is not needed — the settings entry below is enough to
+enable the module on its own. `Modules.firebaseDispatcher { }` remains the way to force settings from code
 (see Programmatic Configuration below).
 
 **Default initialization** — the module is initialized only if configured in the settings file:
@@ -87,7 +87,7 @@ val config = TealiumConfig.Builder(
     profileName = "my_profile",
     environment = "dev",
     modules = listOf(
-        Modules.firebase(),
+        Modules.firebaseDispatcher(),
         // other modules...
     ),
 ).build()
@@ -110,7 +110,7 @@ val config = TealiumConfig.Builder(
     profileName = "my_profile",
     environment = "dev",
     modules = listOf(
-        Modules.firebase { builder ->
+        Modules.firebaseDispatcher { builder ->
             builder
                 .setEnabled(true)
                 .setOrder(1)
@@ -122,7 +122,7 @@ val config = TealiumConfig.Builder(
 ).build()
 ```
 
-Passing `null` instead of a lambda — `Modules.firebase(null)`, or the equivalent
+Passing `null` instead of a lambda — `Modules.firebaseDispatcher(null)`, or the equivalent
 [DEFAULT_FACTORY] — initializes the module *only* when local or remote settings are provided.
 
 > **Important:** Programmatic settings are deep merged onto local and remote settings and always take
@@ -183,7 +183,7 @@ Each command is driven by the [FirebaseMappings] system, using the type-safe [Fi
 [FirebaseDestination] enums:
 
 ```kotlin
-Modules.firebase { builder ->
+Modules.firebaseDispatcher { builder ->
     builder.setMappings {
         mapCommand(FirebaseCommand.LOG_EVENT).forAllEvents()
         mapFrom("tealium_event", FirebaseDestination.EventName)

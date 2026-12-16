@@ -9,7 +9,7 @@ import com.tealium.prism.core.api.command.CommandMappingsBuilder
  * data mappings with type-safe enums.
  *
  * ```kotlin
- * Modules.firebase {
+ * Modules.firebaseDispatcher {
  *     it.setMappings {
  *         mapCommand(FirebaseCommand.LOG_EVENT)
  *         mapFrom("tealium_event", FirebaseDestination.EventName)

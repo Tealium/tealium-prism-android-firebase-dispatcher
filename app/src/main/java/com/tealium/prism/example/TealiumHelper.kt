@@ -10,7 +10,7 @@ import com.tealium.prism.core.api.logger.LogLevel
 import com.tealium.prism.core.api.misc.TimeFrameUtils.minutes
 import com.tealium.prism.firebase.FirebaseCommand
 import com.tealium.prism.firebase.FirebaseDestination
-import com.tealium.prism.firebase.firebase
+import com.tealium.prism.firebase.firebaseDispatcher
 
 /**
  * Centralizes all Tealium SDK interaction for the example app.
@@ -52,7 +52,7 @@ object TealiumHelper {
             .configureCoreSettings { it.setLogLevel(LogLevel.DEBUG) }
             .build()
 
-    private fun firebaseModule() = Modules.firebase { builder ->
+    private fun firebaseModule() = Modules.firebaseDispatcher { builder ->
         builder
             .setSessionTimeout(30.minutes)
             .setAnalyticsEnabled(true)
