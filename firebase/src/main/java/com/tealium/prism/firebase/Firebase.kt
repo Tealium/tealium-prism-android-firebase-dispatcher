@@ -57,9 +57,31 @@ val DEFAULT_FACTORY: ModuleFactory = Firebase.configure(null)
  *  Omitting this parameter will initialize the module with its default settings.
  */
 @JvmOverloads
-fun Modules.firebase(
+fun Modules.firebaseDispatcher(
     enforcedSettings: ((FirebaseSettingsBuilder) -> FirebaseSettingsBuilder)? = { it }
 ): ModuleFactory = Firebase.configure(enforcedSettings)
+
+/**
+ * Returns a configured [ModuleFactory] for enabling the Firebase dispatcher.
+ *
+ * Renamed to [firebaseDispatcher] to match the module id and the iOS `Modules.firebaseDispatcher`.
+ *
+ * @param enforcedSettings
+ *  Firebase dispatcher settings that should override any from any other settings source.
+ *  Pass `null` to initialize this module only when some Local or Remote settings are provided.
+ *  Omitting this parameter will initialize the module with its default settings.
+ */
+@Deprecated(
+    message = "Renamed to Modules.firebaseDispatcher to align with iOS and the module id.",
+    replaceWith = ReplaceWith(
+        expression = "Modules.firebaseDispatcher(enforcedSettings)",
+        imports = ["com.tealium.prism.firebase.firebaseDispatcher"]
+    )
+)
+@JvmOverloads
+fun Modules.firebase(
+    enforcedSettings: ((FirebaseSettingsBuilder) -> FirebaseSettingsBuilder)? = { it }
+): ModuleFactory = firebaseDispatcher(enforcedSettings)
 
 /**
  * The [Module.id] of the Firebase dispatcher module.

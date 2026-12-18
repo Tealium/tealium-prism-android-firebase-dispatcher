@@ -13,7 +13,7 @@ import com.tealium.prism.firebase.internal.FirebaseDispatcherConfiguration
  * use [setMappings] with [FirebaseMappings] type-safe enums.
  *
  * ```kotlin
- * Modules.firebase {
+ * Modules.firebaseDispatcher {
  *     it.setSessionTimeout(30.minutes)
  *       .setAnalyticsEnabled(true)
  *       .setMappings {
